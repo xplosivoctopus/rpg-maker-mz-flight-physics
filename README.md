@@ -31,6 +31,9 @@ Controls are configurable using RPG Maker input action names. A preset changes m
 
 ## Flight presets
 
+<details>
+<summary>Show presets</summary>
+
 | Preset | Notetag/API key |
 |---|---|
 | Custom (Plugin Manager only) | — |
@@ -43,6 +46,9 @@ Controls are configurable using RPG Maker input action names. A preset changes m
 | Superhero | `superhero` |
 | Aircraft | `aircraft` |
 | Dragon | `dragon` |
+
+
+</details>
 
 ## Changing your flight sprite
 
@@ -100,11 +106,20 @@ The table checks RPG Maker's current key mappings, not every possible custom key
 
 ## Altitude and obstacles
 
+<details>
+<summary>Show altitude and obstacle details</summary>
+
 Altitude is optional and disabled by default. Enable Altitude to use it. It is measured in pixels and can lift the sprite visually, display a ground shadow, and control passage over configured obstacles. This is not 3D physics.
 
 Choose Region or Terrain Tag as Obstacle Source, then add IDs and heights in Obstacle Heights. For example, an obstacle of height 24 can be crossed at altitude 32; an obstacle of height 48 cannot, assuming collision checking is enabled. Configure the map's regions or terrain tags accordingly.
 
+
+</details>
+
 ## Map notetags
+
+<details>
+<summary>Show map notetags</summary>
 
 Add these to a map's Note field as needed. You do not need to use every tag.
 
@@ -126,13 +141,25 @@ Add these to a map's Note field as needed. You do not need to use every tag.
 | `<flightCollision:true>` | collide with impassable tiles |
 | `<flightCamera:4>` | camera lag |
 
+
+</details>
+
 ## Configuration priority
+
+<details>
+<summary>Show configuration priority</summary>
 
 Built-in defaults are the base. The selected preset supplies movement values (Custom uses the Plugin Manager values instead). Other Plugin Manager settings still apply. Map notetags override the base configuration, followed by save-scoped, map-scoped and temporary overrides, in that order.
 
 Runtime settings can be Temporary (until leaving the map), Map (remembered for that map), or Save (applied across the game and stored in the save). Not all commands expose all scopes.
 
+
+</details>
+
 ## Plugin Manager parameters
+
+<details>
+<summary>Show all parameter categories</summary>
 
 ### General
 
@@ -257,7 +284,13 @@ Runtime settings can be Temporary (until leaving the map), Map (remembered for t
 | Rest Threshold | `0.0005` | Speeds below this count as stopped, so the flyer does not creep on floating point dust. |
 | Debug Logging | `false` | Log validation problems and state changes to the console. Turn off for a release build. |
 
+
+</details>
+
 ## Plugin Commands
+
+<details>
+<summary>Show plugin commands</summary>
 
 Select Flight Physics in the event editor’s Plugin Command window.
 
@@ -282,7 +315,13 @@ Select Flight Physics in the event editor’s Plugin Command window.
 | Enable Or Disable Collisions | Turn terrain collision on or off. |
 | Reset Flight Settings | Drop runtime overrides and go back to the Plugin Manager settings. |
 
+
+</details>
+
 ## JavaScript API
+
+<details>
+<summary>Show JavaScript API</summary>
 
 The same underlying functionality is available through `XO.FlightPhysics`.
 
@@ -310,11 +349,20 @@ XO.FlightPhysics.version              // "2.1.1"
 
 `getConfig()` returns a frozen snapshot. Use `setConfig()` to change settings with validation. Supported scopes are `temporary`, `map` and `save`.
 
+
+</details>
+
 ## Upgrading from Ship Physics 1.x
+
+<details>
+<summary>Show upgrade instructions</summary>
 
 Back up your project and saves before upgrading. Remove the old Ship Physics entry from Plugin Manager and delete `ShipPhysics.js`. Install Flight Physics instead. Enable Legacy Space Notetag to retain existing `<space>` maps. Choose Ship Physics Legacy for the original 1.x movement values, or copy your tuned settings manually; old Plugin Manager parameters are not imported automatically. Review old event commands and replace them with the new commands.
 
 The plugin includes migration logic for `_shipAngle`, `_shipVX` and `_shipVY` in older saves, and an optional Legacy API Shim. The new heading API uses degrees rather than radians. Test your migrated project before distributing it.
+
+
+</details>
 
 ## Compatibility and limitations
 
@@ -332,6 +380,9 @@ Flight Physics replaces the standard player movement update while flying and use
 
 ## Troubleshooting
 
+<details>
+<summary>Show troubleshooting</summary>
+
 - **Plugin is missing:** check the filename and that it is directly in `js/plugins/`.
 - **Flight does not start:** check the plugin status, map tag, activation setting, and whether flight is allowed.
 - **Toggle key does nothing:** see [If the flight toggle key does not work](#if-the-flight-toggle-key-does-not-work).
@@ -339,6 +390,9 @@ Flight Physics replaces the standard player movement update while flying and use
 - **Sprite looks wrong:** check the sheet layout, character index, Sprite Behavior and orientation offset.
 - **Cannot land:** inspect tile passability and the Blocked Landing setting.
 - **Movement behaves unexpectedly:** check the selected preset and map/runtime overrides; temporarily disable other movement plugins to isolate conflicts.
+
+
+</details>
 
 ## Changes in 2.1.1
 
